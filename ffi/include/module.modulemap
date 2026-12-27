@@ -1,0 +1,5 @@
+module CSwan {
+    header "swan.h"
+    link "swan"
+    export *
+}

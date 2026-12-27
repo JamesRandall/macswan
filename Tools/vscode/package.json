@@ -1,0 +1,59 @@
+{
+  "name": "macswan-debug",
+  "displayName": "MacSwan: WonderSwan debugger",
+  "description": "Debug WonderSwan programs on MacSwan: breakpoints in your source, stepping forwards and backwards, registers, memory, disassembly and watchpoints.",
+  "version": "0.1.0",
+  "publisher": "AcornPlayground",
+  "license": "GPL-3.0-or-later",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Debuggers"],
+  "keywords": ["wonderswan", "wonderful toolchain", "v30mz", "80186", "emulator"],
+  "main": "./extension.js",
+  "activationEvents": ["onDebugResolve:macswan", "onDebugDynamicConfigurations:macswan"],
+  "contributes": {
+    "configuration": {
+      "title": "MacSwan",
+      "properties": {
+        "macswan.server": {
+          "type": "string",
+          "default": "",
+          "description": "Where macswan-mcp is. Leave it empty to use the one in MacSwan, wherever the app is."
+        }
+      }
+    },
+    "breakpoints": [{ "language": "asm" }, { "language": "nasm" }, { "language": "asm-intel-x86-generic" }, { "language": "c" }],
+    "debuggers": [
+      {
+        "type": "macswan",
+        "label": "MacSwan (WonderSwan)",
+        "configurationAttributes": {
+          "launch": {
+            "required": ["program"],
+            "properties": {
+              "program": { "type": "string", "description": "What to run: 80186 source for MacSwan's own assembler, or a cartridge (.ws, .wsc or .pc2)." },
+              "symbols": { "type": "string", "description": "For a program that's built already: the ELF file the Wonderful toolchain made beside it, which has your source lines too, or a plain list of names and addresses." },
+              "console": { "type": "string", "enum": ["auto", "wonderswan", "color", "crystal", "pcv2"], "default": "auto", "description": "Which console: auto goes by the cartridge." },
+              "turn": { "type": "string", "enum": ["auto", "none", "right", "left", "over"], "default": "auto", "description": "Which way the picture's turned, for a console held upright." },
+              "stopOnEntry": { "type": "boolean", "default": false, "description": "Stop at the program's first instruction." },
+              "window": { "type": "boolean", "default": true, "description": "Run in the MacSwan window. Otherwise in a hidden console." }
+            }
+          },
+          "attach": {
+            "properties": {
+              "symbols": { "type": "string", "description": "The Wonderful toolchain's ELF file, or a list of names, to take names and lines from." },
+              "stopOnEntry": { "type": "boolean", "default": false, "description": "Stop as soon as it's attached." }
+            }
+          }
+        },
+        "initialConfigurations": [
+          { "type": "macswan", "request": "launch", "name": "Run on MacSwan", "program": "${workspaceFolder}/main.asm" }
+        ],
+        "configurationSnippets": [
+          { "label": "MacSwan: Run 80186 source", "body": { "type": "macswan", "request": "launch", "name": "Run on MacSwan", "program": "^\"\\${workspaceFolder}/${1:main.asm}\"" } },
+          { "label": "MacSwan: Run a cartridge, with symbols", "body": { "type": "macswan", "request": "launch", "name": "Run the cartridge on MacSwan", "program": "^\"\\${workspaceFolder}/${1:build/game.ws}\"", "symbols": "^\"\\${workspaceFolder}/${2:build/game.elf}\"" } },
+          { "label": "MacSwan: Attach to the console in the window", "body": { "type": "macswan", "request": "attach", "name": "Attach to MacSwan" } }
+        ]
+      }
+    ]
+  }
+}

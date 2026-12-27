@@ -1,0 +1,13 @@
+[package]
+name = "swan-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "swan"
+crate-type = ["staticlib"]
+
+[dependencies]
+swan-core = { path = "../core" }
+serde_json = "1"
