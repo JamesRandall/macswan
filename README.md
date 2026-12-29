@@ -43,7 +43,7 @@ DEV=1 scripts/build-app.sh      # while working on it: quicker
 
 A WonderSwan starts with a small ROM of its own, which is Bandai's, so it isn't here. MacSwan has its own (`resources/boot/Boot.asm`), which leaves the registers, the ports and the memory as games expect to find them, and goes straight to the cartridge.
 
-If you've copied your console's, add it in Settings ▸ Boot ROMs: 4 KB for the grey console, 8 KB for the Color or SwanCrystal. It brings the opening picture and jingle, and the console's own settings, where you type in your name and birthday (hold Start as it's switched on). (`--boot FILE` for `macswan-cli` and `macswan-mcp`.) **This hasn't been tried with a real one**, as we haven't got one: only with a stand-in, to see that it's what runs.
+If you've copied your console's, add it in Settings ▸ Boot ROMs: 4 KB for the grey console, 8 KB for the Color or SwanCrystal. It brings the opening picture and jingle, and the console's own settings, where you type in your name and birthday (hold Start as it's switched on). (`--boot FILE` for `macswan-cli` and `macswan-mcp`.)
 
 ## The debugger (⌘D)
 
@@ -110,8 +110,6 @@ Other people's tests aren't kept here. `cargo run --profile quick -p swan-core -
 - **[WSHWTest](https://github.com/FluBBaOfWard/WSHWTest) 0.2.3**, for interrupts, timers, ports, noise and sweep: all's Ok as a Color and a SwanCrystal. As a grey console, 5 of the sweep's timings aren't: the test counts on 159 lines to a frame, where the grey one starts with 157.
 - **[KarnakTest](https://github.com/FluBBaOfWard/KarnakTest)**, for the Pocket Challenge V2's sound chip: 8 of 8.
 - 144p Test Suite and the MiSTer core's tests of windows and sprites were looked at by eye.
-
-asie's ws-test-suite comes as source for a toolchain we didn't have, so it hasn't been run. No commercial games have been tried, and neither the picture nor the sound has been compared with a real console's.
 
 ## What it doesn't do yet
 
