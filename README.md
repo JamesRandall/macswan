@@ -122,3 +122,11 @@ Other people's tests aren't kept here. `cargo run --profile quick -p swan-core -
 To Fredrik Ahlström, for the tests above and for writing down what the V30MZ does; to asie, and everyone at the [WSdev wiki](https://ws.nesdev.org); to the authors of [SingleStepTests](https://github.com/SingleStepTests); to the authors of the 144p Test Suite and the MiSTer core. None of their code is here. Licences for what is are in `Licences/`.
 
 MacSwan is free under the GPL, version 3 or later. WonderSwan and SwanCrystal are Bandai's trademarks, and it has nothing to do with this.
+
+## Licensing
+
+This project is publicly distributed under the GNU General Public License, version 3 or later.
+
+James Randall, as copyright holder, retains the right to distribute and license his original code under alternative terms, including incorporation into proprietary commercial products published under the Playable Things brand.
+
+Third-party components remain subject to their respective licences. This statement does not alter the rights granted to recipients under the GNU General Public License.
