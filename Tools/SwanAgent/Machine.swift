@@ -86,5 +86,13 @@ public final class HeadlessMachine: AgentMachine, @unchecked Sendable {
 public func isSource(_ path: String) -> Bool { ["s", "asm"].contains((path as NSString).pathExtension.lowercased()) }
 
 public enum AgentPaths {
+    #if os(Linux)
+    /// The XDG data folder's.
+    public static var supportDirectory: String {
+        let data = ProcessInfo.processInfo.environment["XDG_DATA_HOME"].flatMap { $0.hasPrefix("/") ? $0 : nil } ?? NSHomeDirectory() + "/.local/share"
+        return data + "/MacSwan"
+    }
+    #else
     public static var supportDirectory: String { NSHomeDirectory() + "/Library/Application Support/MacSwan" }
+    #endif
 }

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.accidentalfish.MacSwan</id>
+  <name>MacSwan</name>
+  <summary>A WonderSwan emulator</summary>
+  <developer id="com.jamesdrandall">
+    <name>James Randall</name>
+  </developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <url type="homepage">https://github.com/JamesRandall/macswan</url>
+  <url type="bugtracker">https://github.com/JamesRandall/macswan/issues</url>
+  <launchable type="desktop-id">com.accidentalfish.MacSwan.desktop</launchable>
+  <description>
+    <p>
+      The WonderSwan, the WonderSwan Color, the SwanCrystal and the Pocket
+      Challenge V2, with the picture turned for games that are held upright.
+      It comes with three small programs of its own, and plays the cartridges
+      you own.
+    </p>
+    <ul>
+      <li>A game library, with your own covers</li>
+      <li>Save states, rewind, screenshots and movies</li>
+      <li>A debugger that steps backwards, and windows that look inside the hardware</li>
+      <li>Tools for AI agents to drive the console you're watching</li>
+    </ul>
+  </description>
+  <categories>
+    <category>Game</category>
+    <category>Emulator</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+  <provides>
+    <binary>macswan</binary>
+    <mediatype>application/x-wonderswan-rom</mediatype>
+    <mediatype>application/x-wonderswan-color-rom</mediatype>
+    <mediatype>application/x-macswan-pc2-rom</mediatype>
+  </provides>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>gamepad</control>
+  </supports>
+</component>

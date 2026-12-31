@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The files MacSwan opens, for the desktop's file manager. (The WonderSwan's types are the desktop's own already.) -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-macswan-pc2-rom">
+    <comment>Pocket Challenge V2 ROM</comment>
+    <generic-icon name="application-x-executable"/>
+    <glob pattern="*.pc2"/>
+  </mime-type>
+  <mime-type type="application/x-macswan-state">
+    <comment>MacSwan save state</comment>
+    <generic-icon name="application-x-generic"/>
+    <glob pattern="*.macswanstate"/>
+  </mime-type>
+</mime-info>

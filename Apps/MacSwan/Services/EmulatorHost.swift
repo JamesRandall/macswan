@@ -1,7 +1,9 @@
 import Foundation
-import QuartzCore
 import SwanAgent
 import SwanKit
+#if os(macOS)
+import QuartzCore
+#endif
 
 /// Runs the console on its own thread. Everything else talks to it with
 /// `send` and `ask`, whose closures run there between slices of emulation,

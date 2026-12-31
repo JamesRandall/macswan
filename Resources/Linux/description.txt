@@ -1,0 +1,6 @@
+Description: WonderSwan and WonderSwan Color emulator
+ MacSwan emulates the WonderSwan, the WonderSwan Color, the SwanCrystal and
+ the Pocket Challenge V2, and turns the picture for games that are held
+ upright. It has a game library, save states and rewind, a debugger that
+ steps backwards, windows that look inside the hardware, and an MCP server
+ for AI agents (macswan-mcp).

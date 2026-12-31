@@ -1,7 +1,7 @@
 import Foundation
+import Observation
 import SwanAgent
 import SwanKit
-import SwiftUI
 
 /// What agents have done here.
 @MainActor @Observable

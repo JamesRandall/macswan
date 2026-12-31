@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=MacSwan
+GenericName=WonderSwan Emulator
+Comment=The WonderSwan, the Color and the SwanCrystal: games, a library and a debugger
+Exec=@EXEC@ %U
+Icon=com.accidentalfish.MacSwan
+Terminal=false
+StartupNotify=true
+Categories=Game;Emulator;
+Keywords=WonderSwan;SwanCrystal;Bandai;Emulator;V30MZ;Handheld;
+MimeType=application/x-wonderswan-rom;application/x-wonderswan-color-rom;application/x-macswan-pc2-rom;application/x-macswan-state;

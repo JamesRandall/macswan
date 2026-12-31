@@ -1,6 +1,6 @@
 # MacSwan
 
-A WonderSwan, WonderSwan Color and SwanCrystal emulator for the Mac: a Rust core with a native SwiftUI and Metal app, a Game Library, a debugger that steps backwards, and an MCP server for AI agents.
+A WonderSwan, WonderSwan Color and SwanCrystal emulator for the Mac and Linux: a Rust core with a native app for each (SwiftUI and Metal, or GTK 4 and libadwaita), a Game Library, a debugger that steps backwards, and an MCP server for AI agents.
 
 ![The welcome screen](docs/welcome.jpg)
 
@@ -24,6 +24,17 @@ DEV=1 scripts/build-app.sh      # while working on it: quicker
 ```
 
 `scripts/release.sh` makes a signed and notarised release.
+
+### On Linux
+
+MacSwan is a GNOME app on Linux, with the same core, library, debugger and agent tools. Releases have a `.deb` for Ubuntu and Debian (26.04's libraries or later) and a `.tar.xz` with an installer for others, for Intel and Arm. To build it you need Swift 6.2, Rust, GTK 4 and libadwaita:
+
+```sh
+scripts/linux-deps.sh           # what it builds against
+scripts/install-linux.sh        # builds it, and installs it in ~/.local
+```
+
+Shortcuts use Ctrl where this page has ⌘. [docs/linux.md](docs/linux.md) has the rest.
 
 ## The app
 
@@ -73,7 +84,8 @@ MCP ▸ Connect an AI Agent… has the command for Claude Code or Codex. With `-
 | `resources/programs/` | Hello and Moths, in colour, and Cygnets, in grey and held upright: 80186 source in the manner of NASM. `Tools/programs/art.py` drew their pictures |
 | `resources/boot/` | Our own boot ROM |
 | `Apps/SwanKit` | Swift over the C interface |
-| `Apps/MacSwan` | The app |
+| `Apps/MacSwan` | The app; its Linux interface is in `Linux/` |
+| `Apps/System` | The libraries it uses on Linux |
 | `Tools/SwanAgent`, `Tools/macswan-mcp` | MCP and DAP |
 
 The core is deterministic: the same input gives the same machine to the cycle, which is what makes rewind and stepping backwards work. It runs the programs here at 43 to 63 times a real console's speed on an M-series Mac, and at 32 to 52 times in WebAssembly under Node.
