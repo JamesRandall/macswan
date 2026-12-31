@@ -15,6 +15,9 @@ on:
       tag:
         description: "The release's tag, such as v1.6"
         required: true
+      ref:
+        description: "What to build, if it isn't the tag: a branch or a commit"
+        required: false
 
 permissions:
   contents: read
@@ -50,7 +53,7 @@ jobs:
 
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.TAG }}
+          ref: ${{ inputs.ref || env.TAG }}
 
       - name: Swift toolchain (swiftly)
         # (Bash: swiftly's env.sh is written for root's shell.)
@@ -97,5 +100,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          ls -l packages
-          gh release upload "$TAG" packages/* --clobber --repo "$GITHUB_REPOSITORY"
+          # (They're in folders, by version.)
+          find packages -type f -exec ls -l {} +
+          find packages -type f -exec gh release upload "$TAG" --clobber --repo "$GITHUB_REPOSITORY" {} +
