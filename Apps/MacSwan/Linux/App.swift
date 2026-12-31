@@ -21,6 +21,7 @@ enum App {
             Commands.install()
             _ = InputCenter.shared
             AppAgent.shared.start()
+            Updates.start()
         }
         app.onActivate {
             if let w = app.windows.first { gtk_window_present(w) } else { first() }
